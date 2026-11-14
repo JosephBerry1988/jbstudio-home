@@ -23,6 +23,10 @@ function fallback(reason) {
   window.JB_CANVAS = window.JB_CANVAS || { CFG: {}, view: () => null, relayout() {}, refreshCaptions() {},
     refreshReelInfo() {}, destroy() {}, fallback: true };
 }
+/* make sure the stylesheet is on the page (a missing / mistyped <link> breaks the embedded layout): load ./canvas-v3.css next to this file */
+if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(l => /canvas[^/]*\.css/.test(l.href))) {
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = new URL("./canvas-v3.css", import.meta.url).href; document.head.appendChild(l);
+}
 let webgl2 = false;
 try { webgl2 = !!document.createElement("canvas").getContext("webgl2"); } catch (_) {}
 if (webgl2) import("./engine-v3.js").catch((e) => { console.error("[JB canvas]", e); fallback("engine failed to load"); });

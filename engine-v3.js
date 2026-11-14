@@ -303,7 +303,10 @@ function ensureEl(id, html){ let el=document.getElementById(id); if(!el){ docume
    Force either mode with <div id="app" data-canvas-mode="embed|fullscreen">. ---- */
 const HTML=document.documentElement;
 const EMBED=!!app && (app.hasAttribute('data-canvas-mode') ? app.getAttribute('data-canvas-mode')==='embed' : app.parentElement!==document.body);
-if(EMBED) HTML.classList.add('jb-canvas-embed');
+if(EMBED){ HTML.classList.add('jb-canvas-embed');
+  // the view pill is position:fixed; an ancestor with transform/perspective/filter (Webflow 3D interactions put perspective on
+  // .wrapper-content) would pin it to that box instead of the screen -> lift it to <body>
+  document.querySelectorAll('.jb-canvas-views').forEach(v=>{ if(v.parentElement!==document.body) document.body.appendChild(v); }); }
 let embedLocked=false, embedOnScreen=true;
 if(EMBED){
   // pause rendering while the slot is fully off screen (hero / footer)
